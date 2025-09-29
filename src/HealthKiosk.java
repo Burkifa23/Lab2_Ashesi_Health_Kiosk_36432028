@@ -26,12 +26,17 @@ public class HealthKiosk {
         }
         System.out.println("Go to: "+ serviceRouter);
 
-        // Task 2
-        double weight, height, bmi, rBMI, rqrDosage, degAngle, radAngle, sinAngle, cosAngle;
+        double weight, height, bmi, rqrDosage, degAngle, radAngle, cosAngle;
+        double sinAngle=0.0;
+        double rBMI = 0.0;
         String bmiCategory="";
-        int numTablets;
+
+        int numTablets=0;
+        int metricOption=0;
 
 
+
+        // Task 2
         if (serviceRouter.equals("Triage Desk")){
             System.out.print("""
                     **Welcome To the Triage Desk!**
@@ -40,7 +45,7 @@ public class HealthKiosk {
                     2 for Dosage round-up\s
                     3 for simple trig helper\s
                     Choose an option:""");
-            int metricOption = input.nextInt();
+            metricOption = input.nextInt();
             // Option 1: BMI quick calc
             if (metricOption==1){
                 System.out.println("**Body MAss Index Quick Calculation**");
@@ -60,7 +65,7 @@ public class HealthKiosk {
                 } else if (rBMI>=30.0) {
                     bmiCategory ="Obese";
                 }
-                System.out.printf("BMI: %f Category: %s",rBMI,bmiCategory);
+                System.out.printf("BMI: %.1f Category: %s\n",rBMI,bmiCategory);
             }
             // Dosage Round-up
             else if (metricOption==2) {
@@ -113,11 +118,34 @@ public class HealthKiosk {
                 else{
                     System.out.println("ID OK");
                 }
-
             }
         }
 
+        // Task 4
+        System.out.print("Enter your first name: ");
+        String firstName = input.next();
+        char firstLetter = firstName.charAt(0);
+        char base = Character.toUpperCase(firstLetter);
+        System.out.println("Base code = "+ base);
 
+        char shiftedBase = (char)('A' + (base - 'A' + 2) % 26);
+        System.out.println("Shifted letter of base code = "+ shiftedBase);
+        String lastTwo = ID.substring(ID.length()-2);
+        System.out.println("Last two characters for ID (task 3): "+ lastTwo);
+
+
+
+        System.out.printf("Student chose option %d in Task 2\n", metricOption);
+        int metric = 0;
+        if (metricOption==1)
+            metric = (int) rBMI;
+        else if (metricOption==2)
+            metric=numTablets;
+        else if (metricOption==3)
+            metric= (int) Math.round(sinAngle*100);
+
+        String displayCode = shiftedBase + lastTwo +"-"+metric;
+        System.out.println("Display Code: "+displayCode);
 
         input.close();
 
