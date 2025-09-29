@@ -1,4 +1,5 @@
 // Task 0
+import java.util.Random;
 import java.util.Scanner;
 
 public class HealthKiosk {
@@ -82,10 +83,42 @@ public class HealthKiosk {
                 System.out.printf("Angle: %f°=  %.3f radians",degAngle, radAngle);
                 System.out.printf("\nSin(%.3f)= %.3f radians", radAngle, sinAngle);
                 System.out.printf("\nCos(%.3f)= %.3f radians", radAngle, cosAngle);
+            } else{
+                System.out.println("Error, Metric Option can only be 1, 2, or 3.");
             }
 
 
         }
+
+        // Task 3
+        char randomChar = (char) ('A' + (int)(Math.random() * 26));
+
+        String digits="";
+        String ID;
+        for (int i = 0; i < 4; i++) {
+            // the range from 3 to 9 is 7
+            int digit = 3 + (int)(Math.random() * 7);
+            digits+=digit;
+        }
+        ID=randomChar+digits;
+        System.out.println(ID);
+        if (ID.length()!=5){
+            System.out.println("Invalid: length");
+        } else {
+            if (!Character.isLetter(ID.charAt(0))){
+                System.out.println("Invalid: first char must be a letter");
+            } else{
+                if (!(Character.isDigit(ID.charAt(1))&&Character.isDigit(ID.charAt(2))&&Character.isDigit(ID.charAt(3))&&Character.isDigit(ID.charAt(4)))){
+                    System.out.println("Invalid: last 4 must be a digit");
+                }
+                else{
+                    System.out.println("ID OK");
+                }
+
+            }
+        }
+
+
 
         input.close();
 
