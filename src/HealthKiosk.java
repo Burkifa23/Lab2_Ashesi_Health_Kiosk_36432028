@@ -147,6 +147,15 @@ public class HealthKiosk {
         String displayCode = shiftedBase + lastTwo +"-"+metric;
         System.out.println("Display Code: "+displayCode);
 
+
+        // Task 5
+        switch(service){
+            case 'P' -> System.out.println("PHARMACY | ID= " + ID + " | Code= "+ displayCode);
+            case 'T' -> System.out.println("TRIAGE | ID= " + ID + " | Code= "+ displayCode);
+            case 'L' -> System.out.println("LAB | ID= " + ID + " | Code= "+ displayCode);
+            case 'C' -> System.out.println("COUNSELING | ID= " + ID + " | Code= "+ displayCode);
+        }
+
         input.close();
 
 
